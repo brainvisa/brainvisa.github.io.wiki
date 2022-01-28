@@ -72,7 +72,8 @@ sudo nvidia-smi -pm 1
 cf [How to setup brainvisa distro with writable image](https://github.com/brainvisa/casa-distro/wiki/Singularity:-How-to-create-a-writable-image-and-setup-brainvisa-distribution-for-tests)
 
 # 2. In the singularity writable image (running in writable mode with root privileges)
-# 2.1. Install cuda libraries in brainvisa writable container (Ubuntu 18.04)
+# 2.1. Install cuda libraries
+```bash
 sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/7fa2af80.pub
 cat >/etc/apt/sources.list.d/cuda.list <<EOF
 deb https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/ /
@@ -82,3 +83,16 @@ wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/
 sudo mv cuda-ubuntu1804.pin /etc/apt/preferences.d/cuda-repository-pin-600
 
 sudo apt update
+
+sudo apt install --no-install-recommends \
+	cuda-libraries-11-4 \
+	libcudnn8=8.2.4.15-1+cuda11.4 \
+	libnvinfer8=8.2.3-1+cuda11.4 \
+	libnvinfer-plugin8=8.2.3-1+cuda11.4
+```
+
+# 2.2. Install tensorflow-gpu using pip3
+```bash
+pip3 install --user Keras==2.6.0 # !!! Be aware that Keras version must match tensorflow.keras version !!!
+pip3 install --user tensorflow-gpu==2.6.2
+```
