@@ -47,7 +47,7 @@ fi
 EOF
 
 chmod +x /tmp/check_cuda_node
-/tmp/check_cuda_node
+sudo /tmp/check_cuda_node
 rm -f /tmp/check_cuda_node
 
 ```
